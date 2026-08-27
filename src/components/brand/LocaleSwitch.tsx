@@ -5,7 +5,9 @@ export function LocaleSwitch({ className }: { className?: string }) {
   const { locale, setLocale } = useLocale();
 
   return (
-    <div className={cn("flex items-center gap-1 font-mono text-[0.65rem] tracking-[0.2em]", className)}>
+    <div
+      className={cn("flex items-center gap-1 font-mono text-[0.65rem] tracking-[0.2em]", className)}
+    >
       {(["es", "en"] as const).map((l, i) => (
         <span key={l} className="flex items-center gap-1">
           {i === 1 && <span className="text-border">/</span>}
