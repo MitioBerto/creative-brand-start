@@ -14,9 +14,10 @@ export const translations = {
       titleB: "TO BRAND.",
       body: "Define your identity. Develop your products. Build your launch.",
     },
-    preview: {
-      label: "WHAT'S COMING",
-      items: ["GUIDED", "PERSONALIZED", "PRODUCT", "MANUFACTURING"],
+    idea: {
+      titleA: "YOUR IDEA.",
+      titleB: "YOUR BRAND.",
+      body: "Guidance when you need direction. AI when you need someone to think with.",
     },
     cta: { title: "BUILD SOMETHING REAL.", action: "GET STARTED" },
     footer: { rights: "© BrandLaunch" },
@@ -39,9 +40,10 @@ export const translations = {
       titleB: "A LA MARCA.",
       body: "Define tu identidad. Desarrolla tus productos. Construye tu lanzamiento.",
     },
-    preview: {
-      label: "LO QUE VIENE",
-      items: ["GUIADO", "PERSONALIZADO", "PRODUCTO", "FABRICACIÓN"],
+    idea: {
+      titleA: "TU IDEA.",
+      titleB: "TU MARCA.",
+      body: "Orientación cuando necesitas dirección. IA cuando necesitas a alguien que te ayude a pensar.",
     },
     cta: { title: "CONSTRUYE ALGO REAL.", action: "EMPEZAR" },
     footer: { rights: "© BrandLaunch" },
