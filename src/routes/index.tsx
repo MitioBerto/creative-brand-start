@@ -36,13 +36,13 @@ function Landing() {
 
       <main className="pt-20">
         {/* HERO */}
-        <section className="flex min-h-[88vh] flex-col justify-end px-[var(--space-page-x)] pb-16">
+        <section className="flex min-h-[78vh] flex-col justify-end px-[var(--space-page-x)] pb-10 md:min-h-[88vh] md:pb-16">
           <h1 className="type-display max-w-[16ch]">
             <BrandLogo size="hero" className="block" />
             <span className="mt-2 block text-muted-foreground">{t.hero.line}</span>
           </h1>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-8">
             <p className="max-w-[34ch] text-muted-foreground">{t.hero.sub}</p>
             <div className="flex flex-wrap gap-3">
               <BrandButton href={brandConfig.routes.getStarted} variant="solid">
@@ -54,41 +54,33 @@ function Landing() {
         </section>
 
         {/* CONCEPT */}
-        <section className="border-t border-border px-[var(--space-page-x)] py-[var(--space-section)]">
+        <section className="border-t border-border px-[var(--space-page-x)] py-16 md:py-[var(--space-section)]">
           <h2 className="type-section">
             {t.concept.titleA}
             <br />
             <span className="md:ml-[18vw] md:block">{t.concept.titleB}</span>
           </h2>
-          <p className="mt-10 max-w-[40ch] text-muted-foreground md:ml-auto md:text-right">
+          <p className="mt-8 max-w-[40ch] text-muted-foreground md:mt-10 md:ml-auto md:text-right">
             {t.concept.body}
           </p>
         </section>
 
-        {/* PRODUCT PREVIEW */}
-        <section className="border-t border-border px-[var(--space-page-x)] py-[var(--space-section)]">
-          <p className="type-micro text-muted-foreground">{t.preview.label}</p>
-          <ul className="mt-10">
-            {t.preview.items.map((item, i) => (
-              <li
-                key={item}
-                className="flex items-baseline gap-6 border-b border-border py-6 md:py-8"
-              >
-                <span className="type-micro w-8 shrink-0 text-muted-foreground">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="font-display text-[clamp(1.5rem,5vw,3.5rem)] leading-none font-extrabold tracking-tight uppercase">
-                  {item}
-                </span>
-              </li>
-            ))}
-          </ul>
+        {/* IDEA — YOUR IDEA, YOUR BRAND */}
+        <section className="border-t border-border px-[var(--space-page-x)] py-16 md:py-[var(--space-section)]">
+          <h2 className="type-section max-w-[14ch]">
+            {t.idea.titleA}
+            <br />
+            <span className="md:ml-[12vw] md:block">{t.idea.titleB}</span>
+          </h2>
+          <p className="mt-8 max-w-[42ch] text-muted-foreground md:mt-10 md:ml-auto md:text-right">
+            {t.idea.body}
+          </p>
         </section>
 
         {/* FINAL CTA */}
-        <section className="px-[var(--space-page-x)] py-[var(--space-section)]">
+        <section className="px-[var(--space-page-x)] py-16 md:py-[var(--space-section)]">
           <h2 className="type-section max-w-[14ch]">{t.cta.title}</h2>
-          <div className="mt-12">
+          <div className="mt-8 md:mt-12">
             <BrandButton href={brandConfig.routes.getStarted} variant="solid">
               {t.cta.action}
             </BrandButton>

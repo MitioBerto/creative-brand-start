@@ -21,7 +21,7 @@ export function Intro() {
     const done = window.setTimeout(() => {
       setPhase("hidden");
       document.body.style.overflow = "";
-    }, brandConfig.intro.duration + 500);
+    }, brandConfig.intro.duration + 900);
 
     return () => {
       window.clearTimeout(leave);
@@ -35,12 +35,16 @@ export function Intro() {
   return (
     <div
       aria-hidden
-      className={`fixed inset-0 z-50 grid place-items-center bg-background transition-opacity duration-500 ease-[var(--ease-brand)] ${
+      className={`fixed inset-0 z-50 grid place-items-center bg-background transition-opacity duration-[900ms] ease-[var(--ease-brand)] ${
         phase === "leaving" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <div className="intro-flicker">
-        <BrandLogo size="intro" glitch />
+      <div
+        className={`transition-opacity duration-[650ms] ease-[var(--ease-brand)] ${
+          phase === "leaving" ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <BrandLogo size="intro" />
       </div>
     </div>
   );
