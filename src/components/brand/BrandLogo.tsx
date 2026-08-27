@@ -9,9 +9,9 @@ type Props = {
 };
 
 const sizes = {
-  nav: "text-[0.8rem] tracking-[0.42em]",
+  nav: "text-[0.7rem] tracking-[0.24em] sm:text-[0.8rem] sm:tracking-[0.42em]",
   intro: "text-[clamp(1.6rem,7vw,3.5rem)] tracking-[0.3em]",
-  hero: "text-[clamp(2rem,9.4vw,8rem)] tracking-[-0.01em] leading-[0.85]",
+  hero: "text-[clamp(1.6rem,8vw,8rem)] tracking-[-0.01em] leading-[0.85]",
 };
 
 export function BrandLogo({ className, size = "nav", glitch = false }: Props) {
