@@ -1,6 +1,6 @@
 {
-  "name": "Creative Brand Start",
-  "description": "A minimalist editorial brand launch starter built with TanStack Start, React 19, and Tailwind CSS.",
+  "name": "BrandLaunch",
+  "description": "Turn an idea into something real.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

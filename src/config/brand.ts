@@ -21,7 +21,10 @@ export const brandConfig = {
   },
   routes: {
     getStarted: "/get-started",
-    signIn: "/sign-in",
+    guided: "/guided",
+    personalized: "/personalized",
+    signIn: "/auth?mode=signin",
+    auth: "/auth",
     pricing: "/pricing",
   },
 } as const;
