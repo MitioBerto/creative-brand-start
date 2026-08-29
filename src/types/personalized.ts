@@ -1,9 +1,8 @@
 import type { LucideIcon } from "lucide-react";
-import { Sparkles, Shirt, Factory, Building2, Crown, BarChart3, Globe } from "lucide-react";
-import type { Locale } from "@/config/brand";
+import { Sparkles, Building2, Factory, Globe } from "lucide-react";
 
 export type PersonalizedToolId =
-  "inspiration" | "product" | "production" | "suppliers" | "brand" | "business" | "website";
+  "inspiration" | "suppliers" | "production" | "website" | "product" | "brand" | "business";
 
 export interface PersonalizedToolItem {
   id: PersonalizedToolId;
@@ -18,6 +17,7 @@ export interface PersonalizedToolItem {
   };
 }
 
+// V1 Interface: Only Inspiration, Suppliers, Production, and Website are visible
 export const PERSONALIZED_TOOLS: PersonalizedToolItem[] = [
   {
     id: "inspiration",
@@ -29,30 +29,6 @@ export const PERSONALIZED_TOOLS: PersonalizedToolItem[] = [
     description: {
       en: "Visual research, moodboards & aesthetic references",
       es: "Investigación visual, moodboards y referencias estéticas",
-    },
-  },
-  {
-    id: "product",
-    icon: Shirt,
-    label: {
-      en: "Product",
-      es: "Producto",
-    },
-    description: {
-      en: "Garment specs, tech packs & pattern development",
-      es: "Fichas técnicas, patronaje y especificación de prendas",
-    },
-  },
-  {
-    id: "production",
-    icon: Factory,
-    label: {
-      en: "Production",
-      es: "Producción",
-    },
-    description: {
-      en: "Manufacturing batches, lead times & quality control",
-      es: "Tiradas de confección, plazos de entrega y control de calidad",
     },
   },
   {
@@ -68,27 +44,15 @@ export const PERSONALIZED_TOOLS: PersonalizedToolItem[] = [
     },
   },
   {
-    id: "brand",
-    icon: Crown,
+    id: "production",
+    icon: Factory,
     label: {
-      en: "Brand",
-      es: "Marca",
+      en: "Production",
+      es: "Producción",
     },
     description: {
-      en: "Identity, storytelling, positioning & DNA",
-      es: "Identidad, narrativa, posicionamiento y ADN de marca",
-    },
-  },
-  {
-    id: "business",
-    icon: BarChart3,
-    label: {
-      en: "Business",
-      es: "Negocio",
-    },
-    description: {
-      en: "Cost margins, pricing strategy & financial models",
-      es: "Márgenes de coste, estrategia de precios y viabilidad",
+      en: "Manufacturing batches, lead times & quality control",
+      es: "Tiradas de confección, plazos de entrega y control de calidad",
     },
   },
   {
@@ -105,14 +69,66 @@ export const PERSONALIZED_TOOLS: PersonalizedToolItem[] = [
   },
 ];
 
+export interface PersonalizedFolder {
+  id: string;
+  projectId: string;
+  name: string;
+  createdAt?: string;
+}
+
+export interface PersonalizedChat {
+  id: string;
+  projectId: string;
+  folderId?: string | null;
+  title: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface PersonalizedProject {
   id: string;
   name: string;
-  code: string;
-  active?: boolean;
+  code?: string;
+  createdAt?: string;
 }
 
 export const INITIAL_PROJECTS: PersonalizedProject[] = [
-  { id: "my-brand", name: "My Brand", code: "MB-01", active: true },
-  { id: "collection-01", name: "Collection 01", code: "C1-SS26" },
+  { id: "my-brand", name: "My Brand", code: "MB-01" },
+  { id: "summer-collection", name: "Summer Drop", code: "SD-02" },
+];
+
+export const INITIAL_FOLDERS: PersonalizedFolder[] = [
+  {
+    id: "folder-drop-1",
+    projectId: "my-brand",
+    name: "Summer Drop",
+    createdAt: new Date().toISOString(),
+  },
+];
+
+export const INITIAL_CHATS: PersonalizedChat[] = [
+  {
+    id: "chat-mb-1",
+    projectId: "my-brand",
+    folderId: "folder-drop-1",
+    title: "First ideas",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "chat-mb-2",
+    projectId: "my-brand",
+    folderId: null,
+    title: "New collection",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "chat-sd-1",
+    projectId: "summer-collection",
+    folderId: null,
+    title: "Drop concepts",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
 ];
